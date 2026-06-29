@@ -213,28 +213,35 @@ h1 {
 
 .progress-wrapper {
     flex: 1;
+    height: 42px;
+    background: #e9eef5;
+    border-radius: 12px;
+
     position: relative;
-}
-
-#progressBar {
-    width: 100%;
-    height: 38px;
-    border-radius: 100px;
-    background-color: #ccc;
-}
-
-#progressText {
-    position: absolute;
-    inset: 0;
+    overflow: hidden;
 
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+}
 
-    font-size: 14px;
+.progressFill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0%;
+
+    background: linear-gradient(90deg, #4caf50, #81c784);
+    transition: width 0.3s ease;
+}
+
+
+#progressText {
+    position: relative;
+    z-index: 2;
     font-weight: bold;
-
-    pointer-events: none;
+    color: #333;
 }
 
 /* Remove button */

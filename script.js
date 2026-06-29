@@ -4,7 +4,7 @@ const addButton = document.getElementById("addButton");
 
 const todoList = document.getElementById("todoList");
 
-const progressBar = document.getElementById("progressBar");
+const progressFill = document.getElementById("progressFill");
 
 const progressText = document.getElementById("progressText");
 
@@ -25,8 +25,14 @@ let addTodo = () => {
 
 let updateProgress = () => {
     const total = todos.length;
-    const completed = todos.filter(todo => todo.completed).length;
-    progressBar.value = total > 0 ? (completed / total) * 100 : 0;
+    const completed = todos.filter(t => t.completed).length;
+
+    const percent = total === 0 ? 0 : (completed / total) * 100;
+
+    const progressFill = document.getElementById("progressFill");
+
+    progressFill.style.width = percent + "%";
+
     progressText.textContent = `${completed} out of ${total} tasks done`;
 };
 
