@@ -157,6 +157,11 @@ h1 {
     text-overflow: ellipsis;
 }
 
+.completed-text {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
 .edit-input {
     flex: 1;
     padding: 6px 10px;
